@@ -1,30 +1,26 @@
 package com.example.myapplication;
 
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
-import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-
-    EditText etFirstNum;
-    EditText etSecondNum;
-    TextView tvSign;
-    TextView tvResult;
-    Button btnPlus;
-    Button btnMinus;
-    Button btnDivide;
-    Button btnMultiply;
-    Button btnClear;
+    Button btn2sec;
+    Button btn35sec;
+    Button btnDialog;
+    Button btnTest;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,133 +32,88 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        etFirstNum = findViewById(R.id.etFirstNum);
-        etSecondNum = findViewById(R.id.etSecondNum);
-        tvSign = findViewById(R.id.tvSign);
-        tvResult = findViewById(R.id.tvResult);
-        btnPlus = findViewById(R.id.btnPlus);
-        btnMinus = findViewById(R.id.btnMinus);
-        btnDivide = findViewById(R.id.btnDivide);
-        btnMultiply = findViewById(R.id.btnMultiply);
-        btnClear = findViewById(R.id.btnClear);
 
-        btnPlus.setOnClickListener(new View.OnClickListener() {
+        btn2sec = findViewById(R.id.btn2sec);
+        btn35sec = findViewById(R.id.btn35sec);
+        btnDialog = findViewById(R.id.btnDialog);
+        btnTest = findViewById(R.id.btnTest);
+
+        String[] choices = {"Солнце", "Меркурий", "Луна", "Земля", "Марс"};
+        boolean[] arr = {false, false, false, false, false};
+
+        btn2sec.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                tvSign.setText("+");
-                DoOperation();
+                Toast toast = Toast.makeText(MainActivity.this, "кнопка номер 1 нажата", Toast.LENGTH_SHORT);
+                toast.show();
             }
         });
 
-        btnMinus.setOnClickListener(new View.OnClickListener() {
+        btn35sec.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                tvSign.setText("-");
-                DoOperation();
+                Toast toast = Toast.makeText(MainActivity.this, "кнопка номер 2 нажата", Toast.LENGTH_LONG);
+                toast.show();
             }
         });
 
-        btnDivide.setOnClickListener(new View.OnClickListener() {
+        btnDialog.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                tvSign.setText("/");
-                DoOperation();
+                AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("кнопка 3")
+                        .setIcon(R.drawable.test_icon)
+                        .setCancelable(false)
+                        .setNegativeButton("Отмена", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                Toast toast = Toast.makeText(MainActivity.this, "Диалоговое окно закрыто", Toast.LENGTH_SHORT);
+                                toast.show();
+                            }
+                        })
+                        .setPositiveButton("Да", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                btn2sec.setBackgroundColor(Color.RED);
+                                btn35sec.setBackgroundColor(Color.RED);
+                                btnDialog.setBackgroundColor(Color.RED);
+                                btnTest.setBackgroundColor(Color.RED);
+                            }
+                        });
+
+                builder.show();
             }
         });
 
-        btnMultiply.setOnClickListener(new View.OnClickListener() {
+        btnTest.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                tvSign.setText("*");
-                DoOperation();
+                AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("Выберите планеты")
+                        .setCancelable(false)
+                        .setMultiChoiceItems(choices, arr, new DialogInterface.OnMultiChoiceClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which, boolean isChecked) {
+                                arr[which] = isChecked;
+                            }
+                        })
+                        .setPositiveButton("Ок", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                if(arr[1] && arr[3] && arr[4] && !arr[0] && !arr[2]) {
+                                    Toast toast = Toast.makeText(MainActivity.this, "Все верно!", Toast.LENGTH_SHORT);
+                                    toast.show();
+                                }
+                                else {
+                                    btnDialog.setVisibility(View.INVISIBLE);
+                                    btnTest.setVisibility(View.INVISIBLE);
+                                    btn2sec.setVisibility(View.INVISIBLE);
+                                    btn35sec.setVisibility(View.INVISIBLE);
+                                }
+                            }
+                        });
+                builder.show();
             }
         });
-
-        btnClear.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                etFirstNum.setText("");
-                etSecondNum.setText("");
-                tvResult.setText("");
-                tvSign.setText("?");
-            }
-        });
-
-        etFirstNum.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void afterTextChanged(Editable s) {
-                DoOperation();
-            }
-
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-
-            }
-        });
-
-        etSecondNum.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void afterTextChanged(Editable s) {
-                DoOperation();
-            }
-
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-
-            }
-        });
-    }
-
-    private void DoOperation() {
-        if (etFirstNum.getText().toString().isBlank()) return;
-        if (etSecondNum.getText().toString().isBlank()) return;
-
-        double firstNum = Double.parseDouble(etFirstNum.getText().toString());
-        double secondNum = Double.parseDouble(etSecondNum.getText().toString());
-        double result = 0;
-
-        switch (tvSign.getText().toString()) {
-            case "+": {
-                result = firstNum + secondNum;
-                break;
-            }
-
-            case "-": {
-                result = firstNum - secondNum;
-                break;
-            }
-
-            case "*": {
-                result = firstNum * secondNum;
-                break;
-            }
-
-            case "/": {
-                if (secondNum == 0) {
-                    tvResult.setText("ERR");
-                    return;
-                }
-                else {
-                 result = firstNum / secondNum;
-                }
-                break;
-            }
-
-            default: {
-                return;
-            }
-        }
-
-        tvResult.setText(String.valueOf(result));
     }
 }
