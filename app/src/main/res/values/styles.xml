@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.App.BottomNavigationView" parent="Widget.Material3.BottomNavigationView">
+        <!-- Увеличиваем размер иконки (по умолчанию 24dp) -->
+        <item name="itemIconSize">32dp</item>
+        <!-- Убираем лишние отступы сверху/снизу -->
+        <item name="itemPaddingTop">0dp</item>
+        <item name="itemPaddingBottom">0dp</item>
+    </style>
+</resources>
