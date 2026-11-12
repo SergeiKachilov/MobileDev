@@ -79,7 +79,7 @@ public class MainActivity extends AppCompatActivity {
         HashMap<String, String> product;
 
         Cursor cursor = database.rawQuery("SELECT name, description, price || ' руб.' FROM products WHERE category_id = ?", new String[]{String.valueOf(id)});
-        cursor.moveToFirst();
+        cursor.moveToFirst(); 
 
         while (!cursor.isAfterLast()) {
             product = new HashMap<>();
