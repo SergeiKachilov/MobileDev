@@ -1,10 +1,14 @@
 package com.example.lab1;
 
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.ListView;
+import android.widget.SimpleAdapter;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -13,12 +17,17 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 public class MainActivity extends AppCompatActivity {
-    private Button tvBtn;
-    private ImageButton imgBtn;
-    private TextView nameText;
-    private TextView groupText;
-    private ImageView img;
+
+    private ListView listView;
+    private DBHelper helper;
+    private SQLiteDatabase database;
+    private Button btnFood;
+    private Button btnClothes;
+    private Button btnToys;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,31 +40,67 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        tvBtn = findViewById(R.id.btnTV);
-        imgBtn = findViewById(R.id.imgBtn);
-        nameText = findViewById(R.id.tvName);
-        groupText = findViewById(R.id.tvGroup);
-        img = findViewById(R.id.imageView);
+        listView = findViewById(R.id.listView);
+        btnFood = findViewById(R.id.btnFood);
+        btnClothes = findViewById(R.id.btnClothes);
+        btnToys = findViewById(R.id.btnToys);
 
-        tvBtn.setOnClickListener(new View.OnClickListener() {
+        helper = new DBHelper(this);
+        try {
+            database = helper.getWritableDatabase();
+        } catch(Exception e) {
+            e.printStackTrace();
+        }
+//        Fill(1);
+
+        btnFood.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                int oldVisibility = nameText.getVisibility();
-                int newVisibility = oldVisibility == View.VISIBLE ? View.INVISIBLE : View.VISIBLE;
-
-                nameText.setVisibility(newVisibility);
-                groupText.setVisibility(newVisibility);
+                Fill(1);
             }
         });
 
-        imgBtn.setOnClickListener(new View.OnClickListener() {
+        btnClothes.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                int oldVisibility = img.getVisibility();
-                int newVisibility = oldVisibility == View.VISIBLE ? View.INVISIBLE : View.VISIBLE;
-
-                img.setVisibility(newVisibility);
+                Fill(2);
             }
         });
+
+        btnToys.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Fill(3);
+            }
+        });
+    }
+    private void Fill(int id) {
+        ArrayList<HashMap<String, String>> products = new ArrayList<>();
+        HashMap<String, String> product;
+
+        Cursor cursor = database.rawQuery("SELECT name, description, price || ' руб.' FROM products WHERE category_id = ?", new String[]{String.valueOf(id)});
+        cursor.moveToFirst();
+
+        while (!cursor.isAfterLast()) {
+            product = new HashMap<>();
+            // 3. Добавляем все три колонки.
+            // Индексы 0, 1, 2 — это порядок колонок в вашем SQL-запросе (SELECT ...)
+            product.put("name", cursor.getString(0));        // Название
+            product.put("description", cursor.getString(1)); // Описание
+            product.put("price", cursor.getString(2));       // Цена
+
+            products.add(product);
+            cursor.moveToNext();
+        }
+        cursor.close();
+
+        SimpleAdapter adapter = new SimpleAdapter(
+                this,
+                products,
+                R.layout.listview_item,
+                new String[]{"name", "description", "price"},
+                new int[]{R.id.textName, R.id.textDescription, R.id.textPrice}
+        );
+        listView.setAdapter(adapter);
     }
 }
