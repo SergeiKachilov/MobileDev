@@ -5,44 +5,36 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity"
-    android:orientation="vertical">
+    tools:context=".MainActivity">
 
     <TextView
-        android:id="@+id/tvGroup"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
-        android:text=" Качилов Сергей Т-433901-ИСТ"
-        android:textColor="#E91E63"
+        android:text="Т-433901 Качилов"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:id="@+id/student"/>
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:id="@+id/imageView"
+        app:layout_constraintBottom_toTopOf="@id/textView"
+        app:layout_constraintTop_toBottomOf="@id/student"/>
 
     <Button
-        android:id="@+id/btnFood"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/tvGroup"
-        android:text="Еда"/>
-    <Button
-        android:id="@+id/btnClothes"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/btnFood"
-        android:text="Одежда"/>
-    <Button
-        android:id="@+id/btnToys"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/btnClothes"
-        android:text="Игрушки"/>
+        android:id="@+id/btn"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:text="Сканировать"/>
 
-    <ListView
-        android:id="@+id/listView"
-        android:layout_width="wrap_content"
+    <TextView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/btnToys"
-        app:layout_constraintStart_toStartOf="parent"/>
+        app:layout_constraintBottom_toTopOf="@id/btn"
+        android:textSize="42sp"
+        android:id="@+id/textView"
+        android:textAlignment="center"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
